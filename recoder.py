@@ -1,17 +1,16 @@
 import re
 from string import punctuation
 
-punctuation += "«»„“—…"
-text = """
-Ехал Грека через реку,
-Видит Грека — в реке рак.
-Сунул Грека руку в реку,
-Рак за руку Греку — цап!
-"""
 
-result = re.split(punctuation, text)
+delimiters = "".join([punctuation , "«»„“—… "])
+pattern = re.compile(rf"[^{re.escape(delimiters)}]+|[{re.escape(delimiters)}]")
 
-# table = str.maketrans()
+
+text = "Ехал Грека через реку, Видит Грека — в реке рак. Сунул Грека руку в реку, Рак за руку Греку — цап!"
+
+
+
+result = re.findall(pattern, text)
 print(result)
 
 # def recorder(text):
@@ -22,9 +21,3 @@ print(result)
 #
 #
 # print(recorder("asdasd"))
-
-# txt = "Hello Sam!"
-#
-# mytable = str.maketrans("S", "P")
-#
-# print(txt.translate(mytable))
