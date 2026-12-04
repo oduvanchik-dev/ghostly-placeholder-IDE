@@ -6,19 +6,34 @@ text2 ="6767 67676 67676 6767, 67676 67676 — 6 6767 676. 67676 67676 6767 6 67
 text3 ="""4242 42424 42424 4242, 42424 42424 
 — 4 4242 424. 42424 42424 4242 4 4242, 424 42 4242 42424 — 424!"""
 
-_DELIMS = "".join([punctuation , "«»„“—… "]) # составляем список символов 
+_DELIMS = "".join([punctuation , "«»„“—… \n"]) # составляем список символов 
 
-place_holder = "сиксевен"
-
+place_holder = "Привет"
+num = len(place_holder)
 def divider(path):
-
     file = open(f"{path}", "rt+", encoding="utf-8") 
     file2 = open(f"2{path}", "w", encoding="utf-8") 
-    for line in file:
-        # print(recorder(line.strip()))
-        file2.write(recorder(line.rstrip('\r\n'), place_holder)+ '\n')
+
+    while True:
+        chunk = file.read(num)
+        if not chunk:
+            break
+        file2.write(recorder(chunk, place_holder))
+        # while chunk:
+            
+
+        # # for number, line in enumerate(file):
+        # #     print(number, line, end="")
+        # #     print(recorder(line.strip()))
+        # #     file2.write(recorder(line.rstrip('\r\n'), place_holder)+ '\n')
+        # else:
+        #     break
+        # print(chunk)
+        # print(len(chunk))
+        # break
     file.close()
     file2.close()
+    print("Done")
 
 a = "text Привет"
     # проходимся по списку, если символ то скип, если слово то заменяем на символ из placeholder и кладём обратно
@@ -36,5 +51,5 @@ file = "test.txt"
 divider(file)
 
 
-print(recorder(text, "67"))
+# print(recorder(text, "67"))
 
