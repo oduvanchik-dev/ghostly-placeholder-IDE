@@ -7,8 +7,8 @@ text3 ="""4242 42424 42424 4242, 42424 42424
 — 4 4242 424. 42424 42424 4242 4 4242, 424 42 4242 42424 — 424!"""
 
 _DELIMS = "".join([punctuation , "«»„“—… \n"]) # составляем список символов 
-
-place_holder = "Привет"
+num2 = 0
+place_holder = "Им "
 num = len(place_holder)
 def divider(path):
     file = open(f"{path}", "rt+", encoding="utf-8") 
@@ -40,10 +40,11 @@ a = "text Привет"
 def recorder(source, placeholder: str):
     result = list(source)
     placeholder = list(str(placeholder))
-    num2 = 0
+    global num2
     for num in range(len(result)):
         if result[num] not in _DELIMS:
             result[num] = placeholder[num2 % len(placeholder)] 
+
             num2 += 1 
     return "".join(result)
 
