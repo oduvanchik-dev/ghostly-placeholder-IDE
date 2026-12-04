@@ -8,7 +8,7 @@ text3 ="""4242 42424 42424 4242, 42424 42424
 
 _DELIMS = "".join([punctuation , "«»„“—… "]) # составляем список символов 
 
-place_holder = "42 Братуха"
+place_holder = "сиксевен"
 
 def divider(path):
 
