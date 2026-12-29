@@ -3,7 +3,7 @@ from string import punctuation
 
 _DELIMS = punctuation + "«»„“—… \n"  # символы-разделители: пунктуация, пробел, перевод строки
 
-place_holder = "42".strip()
+place_holder = "Братуха".strip()
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -29,7 +29,7 @@ def divider(path):
 
 
 # если символ является разделителем — пропускаем, если буква/цифра — заменяем на символ из placeholder
-def recorder(source, placeholder: str, number):
+def recorder(source: str, placeholder: str, number: int):
     result = list(source)
     placeholder = list(str(placeholder))
     for num in range(len(result)):
